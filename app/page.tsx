@@ -1,15 +1,17 @@
+import React from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
+import QuoteForm from "@/components/QuoteForm";
 import { ArrowRight, MapPin, Globe } from "lucide-react";
 
-export default function Home() {
+const Home = (): React.ReactElement => {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      
+
       <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 lg:p-12">
         <div className="w-full max-w-4xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          
+
           {/* Hero/Title Section */}
           <div className="text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase">
@@ -30,7 +32,7 @@ export default function Home() {
             <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-indigo-600/20 rounded-[2rem] blur-xl opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
             <div className="relative bg-white rounded-xl border border-border/60 p-8 md:p-10 shadow-premium">
               <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-                
+
                 {/* Origin */}
                 <div className="flex-1 flex flex-col items-center md:items-start space-y-3">
                   <div className="label-sm flex items-center gap-2">
@@ -88,16 +90,15 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Placeholder for Calculator Body */}
+          {/* Calculator Section */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="md:col-span-2 rounded-xl border-2 border-dashed border-border/60 p-16 flex flex-col items-center justify-center gap-4 text-muted-foreground bg-white/40 group hover:border-primary/40 transition-colors">
-              <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center group-hover:bg-primary/5 transition-colors">
-                <span className="text-xl">⚡</span>
-              </div>
-              <p className="font-semibold">Calculator Input Form Placeholder</p>
+            <div className="md:col-span-2">
+              <QuoteForm />
             </div>
+
+            {/* Breakdown Placeholder */}
             <div className="rounded-xl border-2 border-dashed border-border/60 p-16 flex flex-col items-center justify-center gap-4 text-muted-foreground bg-white/40 group hover:border-primary/40 transition-colors">
-               <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center group-hover:bg-primary/5 transition-colors">
+              <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center group-hover:bg-primary/5 transition-colors">
                 <span className="text-xl">📊</span>
               </div>
               <p className="font-semibold text-center">Breakdown Placeholder</p>
@@ -119,4 +120,6 @@ export default function Home() {
       </footer>
     </div>
   );
-}
+};
+
+export default Home;

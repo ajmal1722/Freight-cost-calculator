@@ -1,3 +1,4 @@
+import React from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -13,11 +14,11 @@ export const metadata: Metadata = {
   description: "Advanced freight and logistics cost calculator for modern shipping.",
 };
 
-export default function RootLayout({
+const RootLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>): React.ReactElement => {
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
       <body className="font-sans min-h-screen bg-background text-foreground selection:bg-primary/10">
@@ -25,4 +26,6 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;
