@@ -3,7 +3,18 @@
 import { useMemo, ReactElement } from "react";
 import { QuoteFormValues } from "@/types/quote";
 import { calculateFreightQuote } from "@/lib/calculator";
-import { Info, Calculator, Receipt, ArrowRight, ShieldCheck, Scale, Box as BoxIcon } from "lucide-react";
+import { 
+  Info, 
+  Calculator, 
+  Receipt, 
+  ArrowRight, 
+  ShieldCheck, 
+  Scale, 
+  Box as BoxIcon,
+  Zap,
+  TrendingUp,
+  HelpCircle
+} from "lucide-react";
 
 interface QuoteBreakdownProps {
   values: QuoteFormValues | null;
@@ -37,7 +48,7 @@ const QuoteBreakdown = ({ values }: QuoteBreakdownProps): ReactElement => {
   const formatCurrency = (amount: number) => 
     new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
 
-  const isWeightDriven = breakdown.weightCBM > values!.volume;
+  const isWeightDriven = breakdown.weightCBM > (values?.volume || 0);
 
   return (
     <div className="bg-white rounded-[2rem] border border-border/60 shadow-premium overflow-hidden h-full flex flex-col animate-in fade-in slide-in-from-right-8 duration-700">
@@ -57,32 +68,48 @@ const QuoteBreakdown = ({ values }: QuoteBreakdownProps): ReactElement => {
         </div>
       </div>
 
-      <div className="px-8 flex-1 space-y-8">
+      <div className="px-8 flex-1 space-y-6">
         {/* Chargeable Basis Comparison */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Volume Conversion</span>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Volume Logic</span>
+              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-100 text-[9px] font-bold text-slate-600">
+                <HelpCircle className="h-2.5 w-2.5" />
+                Why?
+              </div>
+            </div>
             <div className="h-px flex-1 bg-border/40 mx-4" />
           </div>
           
           <div className="grid grid-cols-2 gap-4">
-            <div className={`p-4 rounded-2xl border transition-all duration-500 ${isWeightDriven ? "bg-primary/5 border-primary/20 ring-1 ring-primary/10" : "bg-slate-50 border-border/40"}`}>
+            <div className={`p-4 rounded-2xl border transition-all duration-500 relative ${isWeightDriven ? "bg-primary/5 border-primary/20 ring-1 ring-primary/10" : "bg-slate-50 border-border/40"}`}>
+              {isWeightDriven && (
+                <div className="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center shadow-lg animate-in zoom-in duration-300">
+                  <TrendingUp className="h-3 w-3" />
+                </div>
+              )}
               <div className="flex items-center gap-2 mb-2">
                 <Scale className={`h-3.5 w-3.5 ${isWeightDriven ? "text-primary" : "text-slate-400"}`} />
-                <span className="label-sm text-[10px]">Weight Basis</span>
+                <span className="label-sm text-[10px]">Weight Conversion</span>
               </div>
               <p className={`value-md ${isWeightDriven ? "text-primary" : "text-slate-600"}`}>
-                {breakdown.weightCBM.toFixed(2)} <span className="text-[10px] opacity-60">CBM</span>
+                {breakdown.weightCBM.toFixed(2)} <span className="text-[10px] opacity-60 font-medium">CBM</span>
               </p>
             </div>
             
-            <div className={`p-4 rounded-2xl border transition-all duration-500 ${!isWeightDriven ? "bg-primary/5 border-primary/20 ring-1 ring-primary/10" : "bg-slate-50 border-border/40"}`}>
+            <div className={`p-4 rounded-2xl border transition-all duration-500 relative ${!isWeightDriven ? "bg-primary/5 border-primary/20 ring-1 ring-primary/10" : "bg-slate-50 border-border/40"}`}>
+              {!isWeightDriven && (
+                <div className="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-primary text-white flex items-center justify-center shadow-lg animate-in zoom-in duration-300">
+                  <TrendingUp className="h-3 w-3" />
+                </div>
+              )}
               <div className="flex items-center gap-2 mb-2">
                 <BoxIcon className={`h-3.5 w-3.5 ${!isWeightDriven ? "text-primary" : "text-slate-400"}`} />
                 <span className="label-sm text-[10px]">Actual Volume</span>
               </div>
               <p className={`value-md ${!isWeightDriven ? "text-primary" : "text-slate-600"}`}>
-                {values?.volume.toFixed(2)} <span className="text-[10px] opacity-60">CBM</span>
+                {values?.volume.toFixed(2)} <span className="text-[10px] opacity-60 font-medium">CBM</span>
               </p>
             </div>
           </div>
@@ -94,37 +121,71 @@ const QuoteBreakdown = ({ values }: QuoteBreakdownProps): ReactElement => {
             <div className="relative z-10 flex items-center justify-between">
               <div>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Chargeable Volume</p>
-                <p className="text-2xl font-black tracking-tight">{breakdown.chargeableCBM.toFixed(2)} CBM</p>
+                <div className="flex items-baseline gap-2">
+                  <p className="text-3xl font-black tracking-tight">{breakdown.chargeableCBM.toFixed(2)}</p>
+                  <span className="text-xs font-bold text-slate-500">CBM</span>
+                </div>
               </div>
-              <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
-                <ArrowRight className="h-5 w-5 text-white" />
+              <div className="flex flex-col items-end gap-1">
+                <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center shadow-lg shadow-primary/20 group-hover:rotate-12 transition-transform">
+                  <Zap className="h-5 w-5 text-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* User-Friendly Insights Section */}
+          <div className="bg-primary/5 rounded-2xl p-5 border border-primary/10 relative overflow-hidden group">
+            <div className="absolute top-0 right-0 h-full w-24 bg-gradient-to-l from-primary/5 to-transparent pointer-events-none" />
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 text-primary font-bold text-[10px] uppercase tracking-widest">
+                <Info className="h-3 w-3" />
+                Cargo Insight
+              </div>
+              
+              <div className="flex flex-col gap-3">
+                <p className="text-xs font-bold text-slate-700 leading-relaxed">
+                  Your shipment is <span className="text-primary">{isWeightDriven ? "Heavier" : "Bulkier"}</span> than the standard density. 
+                  We're using the <span className="underline decoration-primary/30 underline-offset-4">{isWeightDriven ? "Weight-based" : "Actual Volume"}</span> CBM to calculate the best rate.
+                </p>
+
+                <div className="flex items-center gap-2 pt-3 border-t border-primary/10">
+                  <span className="text-[10px] font-bold text-slate-500 uppercase">Calculation:</span>
+                  <div className="flex items-center gap-1.5 text-[10px] font-black text-primary">
+                    <span>{values?.weight}kg</span>
+                    <span className="text-slate-400 font-medium">÷</span>
+                    <span>500</span>
+                    <ArrowRight className="h-2 w-2 text-slate-400" />
+                    <span>{breakdown.weightCBM.toFixed(2)} CBM</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Detailed Breakdown */}
-        <div className="space-y-5">
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Estimated Costs</span>
             <div className="h-px flex-1 bg-border/40 mx-4" />
           </div>
 
-          <div className="space-y-4">
-            <div className="flex justify-between items-center group">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
-                <span className="text-sm font-medium text-slate-600">Standard Ocean Freight</span>
+          <div className="space-y-3">
+            <div className="flex justify-between items-center group py-1">
+              <div className="flex items-center gap-3">
+                <div className="h-1.5 w-1.5 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
+                <span className="text-sm font-bold text-slate-600">Ocean Freight</span>
               </div>
-              <span className="font-bold text-slate-800">{formatCurrency(breakdown.freightCost)}</span>
+              <span className="font-black text-slate-800">{formatCurrency(breakdown.freightCost)}</span>
             </div>
             
-            <div className="flex justify-between items-center group">
-              <div className="flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
-                <span className="text-sm font-medium text-slate-600">Documentation & Handling</span>
+            <div className="flex justify-between items-center group py-1">
+              <div className="flex items-center gap-3">
+                <div className="h-1.5 w-1.5 rounded-full bg-primary/40 group-hover:bg-primary transition-colors" />
+                <span className="text-sm font-bold text-slate-600">Docs & Handling</span>
               </div>
-              <span className="font-bold text-slate-800">{formatCurrency(breakdown.documentationFee)}</span>
+              <span className="font-black text-slate-800">{formatCurrency(breakdown.documentationFee)}</span>
             </div>
           </div>
         </div>
@@ -159,7 +220,7 @@ const QuoteBreakdown = ({ values }: QuoteBreakdownProps): ReactElement => {
         <div className="mt-6 flex items-center justify-center gap-2 text-muted-foreground">
           <Info className="h-3 w-3" />
           <p className="text-[9px] font-medium leading-tight">
-            Pricing is based on current carrier indexes and may vary based on actual cargo readiness.
+            Final landed cost is subject to verification of actual cargo dimensions at port.
           </p>
         </div>
       </div>
