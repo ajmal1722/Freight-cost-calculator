@@ -20,7 +20,7 @@ const Button = ({
   ...props
 }: ButtonProps): ReactElement => {
   const baseStyles = "inline-flex items-center justify-center gap-2 font-bold transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 rounded-xl";
-  
+
   const variants = {
     primary: "bg-primary text-white shadow-premium hover:bg-primary/90 hover:-translate-y-0.5",
     secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200",

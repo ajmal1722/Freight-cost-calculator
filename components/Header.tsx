@@ -2,7 +2,7 @@
 
 import { ReactElement } from "react";
 import Link from "next/link";
-import { Ship, Menu, Bell, User } from "lucide-react";
+import { Ship, Bell, User } from "lucide-react";
 
 const Header = (): ReactElement => {
   return (
@@ -32,9 +32,6 @@ const Header = (): ReactElement => {
               <span className="text-sm font-semibold text-slate-700 hidden lg:inline-block">
                 Ajmal
               </span>
-            </button>
-            <button className="md:hidden h-10 w-10 flex items-center justify-center rounded-xl hover:bg-muted">
-              <Menu className="h-6 w-6" />
             </button>
           </div>
         </div>

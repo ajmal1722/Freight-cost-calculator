@@ -24,9 +24,9 @@ const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
           <input
             ref={ref}
             id={id}
-            className={`w-full bg-slate-50 border ${
-              error ? "border-error focus:ring-error/20" : "border-border/60 focus:border-primary focus:ring-primary/20"
-            } rounded-xl py-3 ${leftIcon ? "pl-10" : "pl-4"} pr-4 text-sm font-semibold focus:outline-none focus:ring-2 transition-all ${className}`}
+            className={`w-full bg-slate-50 border ${error ? "border-error focus:ring-error/20" : "border-border/60 focus:border-primary focus:ring-primary/20"
+              } rounded-xl py-3 ${leftIcon ? "pl-10" : "pl-4"} pr-4 text-sm font-semibold focus:outline-none focus:ring-2 transition-all ${className}`}
+            onWheel={(e) => e.currentTarget.blur()}
             {...props}
           />
         </div>

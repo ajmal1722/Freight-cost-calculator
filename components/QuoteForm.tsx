@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, ReactElement } from "react";
+import { ReactElement } from "react";
 import { useForm, Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Weight, Box, FileText, Check } from "lucide-react";
@@ -23,26 +23,18 @@ const QuoteForm = ({ onUpdate }: QuoteFormProps): ReactElement => {
   } = useForm<QuoteFormValues>({
     resolver: zodResolver(quoteSchema) as Resolver<QuoteFormValues>,
     defaultValues: {
-      weight: 0,
-      volume: 0,
+      weight: undefined,
+      volume: undefined,
       includeLocalDocs: false,
     },
   });
 
-  const weight = watch("weight");
-  const volume = watch("volume");
   const includeLocalDocs = watch("includeLocalDocs");
 
-  // Trigger update whenever values change
-  useEffect(() => {
-    onUpdate({ weight, volume, includeLocalDocs });
-  }, [weight, volume, includeLocalDocs, onUpdate]);
-
   const onSubmit = async (data: QuoteFormValues): Promise<void> => {
-    // Simulate API call
-    console.log("Form Data:", data);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    alert("Quote calculation started!");
+    // Simulate API call processing
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    onUpdate(data);
   };
 
   return (
