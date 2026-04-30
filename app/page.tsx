@@ -1,33 +1,42 @@
-import { ReactElement } from "react";
-import Link from "next/link";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import RouteDetails from "@/components/RouteDetails";
-import CalculatorContainer from "@/components/CalculatorContainer";
+import FreightCalculator from "@/components/FreightCalculator";
+import Footer from "@/components/Footer";
 
-const Home = (): ReactElement => {
+const Home = () => {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen selection:bg-primary/10">
       <Header />
 
-      <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 lg:p-12">
-        <div className="w-full max-w-5xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          <Hero />
-          <RouteDetails />
-          <CalculatorContainer />
+      <main className="flex-1 flex flex-col items-center p-4 md:p-8 lg:p-12 relative overflow-hidden">
+        {/* Background Decorative Gradients */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none -z-10">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/[0.03] rounded-full blur-[120px]" />
+          <div className="absolute bottom-[10%] right-[-5%] w-[30%] h-[30%] bg-indigo-500/[0.03] rounded-full blur-[100px]" />
+        </div>
+
+        <div className="w-full max-w-7xl mx-auto space-y-16 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+
+          {/* Header Section: Hero + Route Context */}
+          <div className="space-y-12">
+            <Hero />
+            <RouteDetails />
+          </div>
+
+          {/* Section Separator */}
+          <div className="flex items-center justify-center gap-4 py-4">
+            <div className="h-[1px] flex-1 max-w-[200px] bg-gradient-to-r from-transparent to-slate-200" />
+            <div className="text-[10px] text-slate-400 uppercase tracking-[0.3em]">Calculator</div>
+            <div className="h-[1px] flex-1 max-w-[200px] bg-gradient-to-l from-transparent to-slate-200" />
+          </div>
+
+          {/* Core Calculator Logic */}
+          <FreightCalculator />
         </div>
       </main>
 
-      <footer className="border-t border-border/40 py-8 px-4 md:px-6 bg-white/50">
-        <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-[11px] font-medium text-muted-foreground">
-          <p>© 2023 LogiCalc. Engineered for Global Commerce.</p>
-          <div className="flex gap-8">
-            <Link href="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Terms of Service</Link>
-            <Link href="#" className="hover:text-primary transition-colors">Support Center</Link>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

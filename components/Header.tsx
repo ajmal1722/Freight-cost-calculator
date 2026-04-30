@@ -1,13 +1,12 @@
 "use client";
 
-import { ReactElement } from "react";
 import Link from "next/link";
 import { Ship, Bell, User } from "lucide-react";
 
-const Header = (): ReactElement => {
+const Header = () => {
   return (
     <header className="sticky top-0 z-50 w-full glass-effect border-b border-border/40">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container max-w-7xl mx-auto px-4 md:px-6">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-2 md:gap-4">
             <Link href="/" className="flex items-center gap-2 group">
