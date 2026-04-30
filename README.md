@@ -95,9 +95,3 @@ This Next.js application is optimized for deployment on Vercel.
 2. Import the project into your Vercel dashboard.
 3. Vercel will automatically detect Next.js and apply the correct build settings.
 4. Deploy.
-
-## Future Improvements
-
-- **Unit Testing:** Implement test coverage (e.g., using Vitest or Jest) for the core logic in `calculator.ts` to ensure stability across edge cases.
-- **State Persistence:** Utilize `localStorage` or URL query parameters to maintain form state across page reloads.
-- **API Integration:** Transition the simulated calculation delay to a real backend API call for dynamic rate fetching.
