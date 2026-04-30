@@ -40,7 +40,7 @@ const QuoteForm = ({ onUpdate }: QuoteFormProps) => {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white rounded-[2rem] border border-border/50 p-8 md:p-10 shadow-premium space-y-10 h-full flex flex-col justify-between"
+      className="bg-white h-fit rounded-[2rem] border border-border/50 p-8 md:p-10 shadow-premium space-y-10 flex flex-col"
     >
       <div className="space-y-10">
         <Heading className="flex items-center gap-3">
