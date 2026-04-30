@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import QuoteForm from "./QuoteForm";
-import QuoteBreakdown from "./QuoteBreakdown";
+import FreightCostBreakdown from "./FreightCostBreakdown";
 import { QuoteFormValues } from "@/types/quote";
 
 const FreightCalculator = () => {
@@ -17,7 +17,7 @@ const FreightCalculator = () => {
 
       {/* Results Section */}
       <section className="lg:col-span-5" aria-label="Cost breakdown result">
-        <QuoteBreakdown values={activeQuote} />
+        <FreightCostBreakdown values={activeQuote} />
       </section>
     </div>
   );
