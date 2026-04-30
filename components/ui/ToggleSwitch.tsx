@@ -1,11 +1,11 @@
-import React from "react";
+import { ReactNode, ReactElement } from "react";
 
 interface ToggleSwitchProps {
   label: string;
   description?: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   id?: string;
 }
 
@@ -16,7 +16,7 @@ const ToggleSwitch = ({
   onChange,
   icon,
   id,
-}: ToggleSwitchProps): React.ReactElement => {
+}: ToggleSwitchProps): ReactElement => {
   return (
     <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 border border-border/40 hover:border-border transition-colors">
       <div className="flex items-center gap-3">

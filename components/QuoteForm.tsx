@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import { useEffect, ReactElement } from "react";
 import { useForm, Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Weight, Box, FileText, Check } from "lucide-react";
@@ -9,7 +9,11 @@ import Button from "@/components/ui/Button";
 import InputField from "@/components/ui/InputField";
 import ToggleSwitch from "@/components/ui/ToggleSwitch";
 
-const QuoteForm = (): React.ReactElement => {
+interface QuoteFormProps {
+  onUpdate: (values: QuoteFormValues) => void;
+}
+
+const QuoteForm = ({ onUpdate }: QuoteFormProps): ReactElement => {
   const {
     register,
     handleSubmit,
@@ -25,7 +29,14 @@ const QuoteForm = (): React.ReactElement => {
     },
   });
 
-  const includeLocalDocs: boolean = watch("includeLocalDocs") || false;
+  const weight = watch("weight");
+  const volume = watch("volume");
+  const includeLocalDocs = watch("includeLocalDocs");
+
+  // Trigger update whenever values change
+  useEffect(() => {
+    onUpdate({ weight, volume, includeLocalDocs });
+  }, [weight, volume, includeLocalDocs, onUpdate]);
 
   const onSubmit = async (data: QuoteFormValues): Promise<void> => {
     // Simulate API call

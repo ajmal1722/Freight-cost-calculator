@@ -1,11 +1,11 @@
-import React from "react";
+import { ButtonHTMLAttributes, ReactNode, ReactElement } from "react";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline" | "ghost";
   size?: "sm" | "md" | "lg";
   isLoading?: boolean;
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
 }
 
 const Button = ({
@@ -18,7 +18,7 @@ const Button = ({
   className = "",
   disabled,
   ...props
-}: ButtonProps): React.ReactElement => {
+}: ButtonProps): ReactElement => {
   const baseStyles = "inline-flex items-center justify-center gap-2 font-bold transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 rounded-xl";
   
   const variants = {

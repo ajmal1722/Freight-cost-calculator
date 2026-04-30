@@ -1,15 +1,15 @@
-import React, { forwardRef } from "react";
+import { forwardRef, InputHTMLAttributes, ReactNode, ReactElement } from "react";
 import { AlertCircle } from "lucide-react";
 
-interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
+interface InputFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   error?: string;
-  leftIcon?: React.ReactNode;
+  leftIcon?: ReactNode;
   helperText?: string;
 }
 
 const InputField = forwardRef<HTMLInputElement, InputFieldProps>(
-  ({ label, error, leftIcon, helperText, id, className = "", ...props }, ref): React.ReactElement => {
+  ({ label, error, leftIcon, helperText, id, className = "", ...props }, ref): ReactElement => {
     return (
       <div className="space-y-2 w-full">
         <label htmlFor={id} className="label-sm block">

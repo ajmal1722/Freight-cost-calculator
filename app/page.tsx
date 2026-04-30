@@ -1,16 +1,22 @@
-import React from "react";
+"use client";
+
+import { useState, ReactElement } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import QuoteForm from "@/components/QuoteForm";
+import QuoteBreakdown from "@/components/QuoteBreakdown";
 import { ArrowRight, MapPin, Globe } from "lucide-react";
+import { QuoteFormValues } from "@/types/quote";
 
-const Home = (): React.ReactElement => {
+const Home = (): ReactElement => {
+  const [activeQuote, setActiveQuote] = useState<QuoteFormValues | null>(null);
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
 
       <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 lg:p-12">
-        <div className="w-full max-w-4xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+        <div className="w-full max-w-5xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-1000">
 
           {/* Hero/Title Section */}
           <div className="text-center space-y-6">
@@ -21,7 +27,7 @@ const Home = (): React.ReactElement => {
               </span>
               Real-time Freight Analytics
             </div>
-            <h1>Logistics Cost Calculator</h1>
+            <h1 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">Logistics Cost Calculator</h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Get instant estimates for your international shipments with precision and transparency across global trade lanes.
             </p>
@@ -91,17 +97,12 @@ const Home = (): React.ReactElement => {
           </div>
 
           {/* Calculator Section */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="md:col-span-2">
-              <QuoteForm />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-7">
+              <QuoteForm onUpdate={setActiveQuote} />
             </div>
-
-            {/* Breakdown Placeholder */}
-            <div className="rounded-xl border-2 border-dashed border-border/60 p-16 flex flex-col items-center justify-center gap-4 text-muted-foreground bg-white/40 group hover:border-primary/40 transition-colors">
-              <div className="h-12 w-12 rounded-xl bg-muted flex items-center justify-center group-hover:bg-primary/5 transition-colors">
-                <span className="text-xl">📊</span>
-              </div>
-              <p className="font-semibold text-center">Breakdown Placeholder</p>
+            <div className="lg:col-span-5">
+              <QuoteBreakdown values={activeQuote} />
             </div>
           </div>
 

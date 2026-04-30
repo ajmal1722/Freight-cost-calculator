@@ -1,4 +1,4 @@
-import React from "react";
+import { ReactElement, ReactNode } from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 const RootLayout = ({
   children,
 }: Readonly<{
-  children: React.ReactNode;
-}>): React.ReactElement => {
+  children: ReactNode;
+}>): ReactElement => {
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
       <body className="font-sans min-h-screen bg-background text-foreground selection:bg-primary/10">
